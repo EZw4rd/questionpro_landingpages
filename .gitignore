@@ -1,0 +1,28 @@
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE files
+.vscode/
+.idea/
+
+# Ignore temporary files
+*.tmp
+*.bak
+~$*
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore PowerShell/Excel temp files
+*.ps1
+*.py
+*.xlsx
+~*.xlsx
+
+# Keep only HTML and MD files for GitHub Pages
+!*.html
+!*.md
+!README.md

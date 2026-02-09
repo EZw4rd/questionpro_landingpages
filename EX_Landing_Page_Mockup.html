@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngăn Chặn Nhân Tài Rời Đi Trước Khi Họ Quyết Định Nghỉ Việc | QuestionPro Vietnam</title>
+    <meta name="description"
+        content="Nền tảng Employee Experience với phân tích dự đoán, pulse surveys liên tục, và 360 feedback ẩn danh. Giúp doanh nghiệp Việt Nam giữ chân nhân sự nòng cốt.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --qp-dark-blue: #1b3380;
+            --qp-light-blue: #1b87e6;
+            --qp-yellow: #FFE433;
+            --text-dark: #2c3e50;
+            --text-light: #5a6c7d;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --teal: #14b8a6;
+        }
+
+        body {
+            font-family: 'Fira Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--qp-dark-blue);
+            text-decoration: none;
+        }
+
+        .logo-pro {
+            color: var(--qp-light-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--qp-light-blue);
+        }
+
+        .btn-demo-nav {
+            background: var(--qp-light-blue);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-demo-nav:hover {
+            background: var(--qp-dark-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(27, 135, 230, 0.3);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--qp-dark-blue) 0%, var(--teal) 100%);
+            color: var(--white);
+            padding: 80px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top, rgba(20, 184, 166, 0.2), transparent);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .hero-text .highlight {
+            color: var(--qp-yellow);
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            font-weight: 300;
+            margin-bottom: 32px;
+            opacity: 0.95;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--qp-light-blue);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--qp-yellow);
+            color: var(--qp-dark-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(27, 135, 230, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 16px 32px;
+            border: 2px solid var(--white);
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--qp-dark-blue);
+        }
+
+        /* Engagement Dashboard */
+        .engagement-dashboard {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dashboard-mockup {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .dashboard-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--qp-dark-blue);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .metric-card {
+            background: var(--bg-light);
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--qp-dark-blue);
+        }
+
+        .metric-trend {
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .trend-up {
+            color: var(--success);
+        }
+
+        .trend-down {
+            color: var(--danger);
+        }
+
+        .risk-alert {
+            background: #fef3c7;
+            border-left: 4px solid var(--warning);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+
+        .risk-alert-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #92400e;
+            margin-bottom: 4px;
+        }
+
+        .risk-alert-text {
+            font-size: 12px;
+            color: #78350f;
+        }
+
+        /* Stats */
+        .stats {
+            background: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            padding: 24px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--teal);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        /* Features */
+        .features {
+            background: var(--bg-light);
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--qp-dark-blue);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            border-color: var(--teal);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(20, 184, 166, 0.15);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(27, 51, 128, 0.1));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h4 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--qp-dark-blue);
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 15px;
+            color: var(--text-light);
+        }
+
+        /* ROI Section */
+        .roi-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .roi-calculator {
+            max-width: 700px;
+            margin: 40px auto 0;
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: 16px;
+        }
+
+        .roi-formula {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border-left: 4px solid var(--teal);
+        }
+
+        .roi-formula h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--qp-dark-blue);
+            margin-bottom: 16px;
+        }
+
+        .roi-calculation {
+            font-family: 'Courier New', monospace;
+            background: #f1f5f9;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .roi-result {
+            background: linear-gradient(135deg, var(--teal), var(--success));
+            color: var(--white);
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .roi-result h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .roi-result .big-number {
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--qp-dark-blue) 0%, var(--teal) 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .demo-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--bg-light);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Fira Sans', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--qp-light-blue);
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(20, 184, 166, 0.1);
+            color: var(--teal);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--qp-dark-blue);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">
+                Question<span class="logo-pro">Pro</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Tính Năng</a>
+                <a href="#roi">ROI</a>
+                <a href="#demo">Demo</a>
+                <a href="#demo" class="btn-demo-nav">Đặt Lịch Demo</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Ngăn Chặn Nhân Tài Rời Đi <span class="highlight">Trước Khi Họ Quyết Định Nghỉ Việc</span></h1>
+                    <p>Nền tảng Employee Experience với phân tích dự đoán, pulse surveys liên tục, và 360 feedback ẩn
+                        danh. Giúp doanh nghiệp Việt Nam giữ chân nhân sự nòng cốt và cải thiện văn hóa doanh nghiệp.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#demo" class="btn-primary">Đặt Lịch Demo Cho HR</a>
+                        <a href="#roi" class="btn-secondary">Tính ROI</a>
+                    </div>
+                </div>
+                <div class="engagement-dashboard">
+                    <div class="dashboard-mockup">
+                        <div class="dashboard-title">
+                            📊 Employee Engagement Dashboard
+                        </div>
+                        <div class="metric-grid">
+                            <div class="metric-card">
+                                <div class="metric-label">Engagement Score</div>
+                                <div class="metric-value">72%</div>
+                                <div class="metric-trend trend-up">↑ +5% từ tháng trước</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-label">Turnover Risk</div>
+                                <div class="metric-value">8%</div>
+                                <div class="metric-trend trend-down">↓ -3% từ tháng trước</div>
+                            </div>
+                        </div>
+                        <div class="risk-alert">
+                            <div class="risk-alert-title">⚠️ 12 nhân viên có nguy cơ nghỉ việc cao</div>
+                            <div class="risk-alert-text">Phòng IT: 5 người • Phòng Sales: 4 người • Phòng Marketing: 3
+                                người</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <h2 style="font-size: 32px; color: var(--qp-dark-blue); margin-bottom: 16px;">Kết Quả Thực Tế Từ Doanh
+                Nghiệp</h2>
+            <p style="color: var(--text-light); font-size: 18px;">Large enterprises, BPOs, tech companies</p>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">20-30%</div>
+                    <div class="stat-label">Giảm regrettable attrition</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5,000+</div>
+                    <div class="stat-label">Nhân viên trên một nền tảng</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15-20%</div>
+                    <div class="stat-label">Cải thiện engagement score</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>QuestionPro Workforce - Lắng Nghe và Hành Động Liên Tục</h2>
+                <p>Từ dự đoán turnover đến cải thiện văn hóa doanh nghiệp</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔮</div>
+                    <h4>Predictive Turnover Analytics</h4>
+                    <p>AI phân tích dự đoán flight risk employees 3-6 tháng trước. Early warning system để retention kịp
+                        thời.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💓</div>
+                    <h4>Pulse Surveys Thường Xuyên</h4>
+                    <p>Thay khảo sát năm bằng pulse 2-4 tuần. Quick surveys 2-3 phút, tỷ lệ tham gia cao, insights
+                        real-time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h4>360-Degree Feedback</h4>
+                    <p>Ẩn danh tuyệt đối, multi-rater feedback, automated development planning, track improvement.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h4>Employee Journey Mapping</h4>
+                    <p>Touchpoints tự động: Onboarding, 30-60-90 days, exit. Measure engagement tại mọi milestone.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h4>Manager Dashboards</h4>
+                    <p>Real-time team engagement visibility. Democratize people data beyond HR, empower managers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h4>Anonymous Feedback Channels</h4>
+                    <p>Always-on suggestion box, whistleblower protection, sentiment analysis, issue routing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Section -->
+    <section class="roi-section" id="roi">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tính Toán ROI Của Employee Experience</h2>
+                <p>Mỗi nhân viên nghỉ việc tốn $30,000 - $50,000</p>
+            </div>
+            <div class="roi-calculator">
+                <div class="roi-formula">
+                    <h4>Ví dụ: Công ty 1,000 nhân viên</h4>
+                    <div class="roi-calculation">
+                        - 1,000 nhân viên<br>
+                        - 20% turnover rate = 200 người nghỉ/năm<br>
+                        - Chi phí thay thế: $30,000/người<br>
+                        - <strong>Tổng chi phí turnover: $6,000,000/năm</strong><br>
+                        <br>
+                        <strong>Nếu giảm turnover 10% (từ 20% → 18%):</strong><br>
+                        - Giữ được thêm 20 nhân viên<br>
+                        - Tiết kiệm: 20 × $30,000 = <strong>$600,000</strong><br>
+                        - Chi phí QuestionPro: $30,000/năm<br>
+                        - <strong>ROI: ($600,000 - $30,000) / $30,000 = 1,900%</strong>
+                    </div>
+                </div>
+                <div class="roi-result">
+                    <h3>Payback Period</h3>
+                    <div class="big-number">&lt;1 tháng</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="demo">
+        <div class="container">
+            <h2>Bắt Đầu Giữ Chân Nhân Tài Hôm Nay</h2>
+            <p>Đặt lịch demo 30 phút với chuyên gia Employee Experience</p>
+            <div class="demo-form">
+                <form>
+                    <div class="form-group">
+                        <label for="company">Tên công ty *</label>
+                        <input type="text" id="company" placeholder="VD: FPT Software" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="employees">Số lượng nhân viên *</label>
+                        <select id="employees" required>
+                            <option value="">Chọn số lượng</option>
+                            <option value="<100">&lt;100</option>
+                            <option value="100-500">100-500</option>
+                            <option value="500-1000">500-1,000</option>
+                            <option value="1000-5000">1,000-5,000</option>
+                            <option value="5000+">5,000+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Họ và tên *</label>
+                        <input type="text" id="name" placeholder="Nguyễn Văn A" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="title">Chức danh *</label>
+                        <input type="text" id="title" placeholder="HR Director, CHRO, etc." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" placeholder="email@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Số điện thoại *</label>
+                        <input type="tel" id="phone" placeholder="0912 345 678" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 8px;">Đặt Lịch Demo Cho HR
+                        Team</button>
+                </form>
+                <div class="trust-badges">
+                    <span class="badge">🔒 Anonymous Guarantee</span>
+                    <span class="badge">✓ ISO 27001</span>
+                    <span class="badge">🇻🇳 Vietnamese Support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuestionPro Vietnam. All rights reserved.</p>
+            <p style="margin-top: 8px; font-size: 14px;">Nền tảng Employee Experience hàng đầu cho doanh nghiệp Việt Nam
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

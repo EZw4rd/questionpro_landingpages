@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nền Tảng Khảo Sát Chuyên Nghiệp Cho Nghiên Cứu Thị Trường | QuestionPro Vietnam</title>
+    <meta name="description"
+        content="Công cụ nghiên cứu chuẩn Enterprise với 80+ loại câu hỏi, quản lý panel và phân tích real-time. Tiết kiệm 40% chi phí so với các nền tảng đắt đỏ.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --qp-dark-blue: #1b3380;
+            --qp-light-blue: #1b87e6;
+            --qp-yellow: #FFE433;
+            --text-dark: #2c3e50;
+            --text-light: #5a6c7d;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --success: #10b981;
+            --purple: #8b5cf6;
+        }
+
+        body {
+            font-family: 'Fira Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--qp-dark-blue);
+            text-decoration: none;
+        }
+
+        .logo-pro {
+            color: var(--qp-light-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--qp-light-blue);
+        }
+
+        .btn-trial-nav {
+            background: var(--qp-light-blue);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-trial-nav:hover {
+            background: var(--qp-dark-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(27, 135, 230, 0.3);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--qp-dark-blue) 0%, var(--purple) 100%);
+            color: var(--white);
+            padding: 80px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .hero-text .highlight {
+            color: var(--qp-yellow);
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            font-weight: 300;
+            margin-bottom: 32px;
+            opacity: 0.95;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--qp-light-blue);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--qp-yellow);
+            color: var(--qp-dark-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(27, 135, 230, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 16px 32px;
+            border: 2px solid var(--white);
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--qp-dark-blue);
+        }
+
+        /* Survey Builder Mockup */
+        .survey-builder {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .builder-mockup {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .builder-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .builder-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--qp-dark-blue);
+        }
+
+        .question-type-badge {
+            background: var(--purple);
+            color: var(--white);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .question-card {
+            background: var(--bg-light);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .option-item {
+            background: var(--white);
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .radio-circle {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--qp-light-blue);
+            border-radius: 50%;
+        }
+
+        /* Stats */
+        .stats {
+            background: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            padding: 24px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        /* Features */
+        .features {
+            background: var(--bg-light);
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--qp-dark-blue);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 32px 24px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            border-color: var(--purple);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(139, 92, 246, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--qp-dark-blue);
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* Comparison */
+        .comparison {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .comparison-table {
+            max-width: 900px;
+            margin: 40px auto 0;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background: var(--qp-dark-blue);
+            color: var(--white);
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--bg-light);
+        }
+
+        .comparison-table tr:hover {
+            background: var(--bg-light);
+        }
+
+        .check-icon {
+            color: var(--success);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .cross-icon {
+            color: #ef4444;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--qp-dark-blue) 0%, var(--purple) 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .trial-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--bg-light);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Fira Sans', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--qp-light-blue);
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--purple);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--qp-dark-blue);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">
+                Question<span class="logo-pro">Pro</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Tính Năng</a>
+                <a href="#pricing">Giá Cả</a>
+                <a href="#comparison">So Sánh</a>
+                <a href="#trial" class="btn-trial-nav">Dùng Thử Miễn Phí</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Nền Tảng Khảo Sát <span class="highlight">Chuyên Nghiệp</span> Cho Nghiên Cứu Thị Trường</h1>
+                    <p>Công cụ nghiên cứu chuẩn Enterprise với 80+ loại câu hỏi, quản lý panel và phân tích real-time.
+                        Tiết kiệm 40% chi phí so với các nền tảng đắt đỏ, hỗ trợ tiếng Việt tại chỗ.</p>
+                    <div class="hero-cta">
+                        <a href="#trial" class="btn-primary">Dùng Thử Miễn Phí 14 Ngày</a>
+                        <a href="#features" class="btn-secondary">Xem Tính Năng</a>
+                    </div>
+                </div>
+                <div class="survey-builder">
+                    <div class="builder-mockup">
+                        <div class="builder-header">
+                            <div class="builder-title">📋 Khảo Sát Hài Lòng Sản Phẩm</div>
+                            <div class="question-type-badge">Multiple Choice</div>
+                        </div>
+                        <div class="question-card">
+                            <div class="question-text">1. Bạn đánh giá như thế nào về sản phẩm của chúng tôi?</div>
+                            <div class="option-item">
+                                <div class="radio-circle"></div>
+                                <span>Rất hài lòng</span>
+                            </div>
+                            <div class="option-item">
+                                <div class="radio-circle"></div>
+                                <span>Hài lòng</span>
+                            </div>
+                            <div class="option-item">
+                                <div class="radio-circle"></div>
+                                <span>Trung bình</span>
+                            </div>
+                            <div class="option-item">
+                                <div class="radio-circle"></div>
+                                <span>Không hài lòng</span>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 16px; color: var(--text-light); font-size: 13px;">
+                            ✨ 80+ loại câu hỏi • Logic phức tạp • White-label
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <h2 style="font-size: 32px; color: var(--qp-dark-blue); margin-bottom: 16px;">Được Tin Dùng Bởi 10,000+ Tổ
+                Chức Nghiên Cứu</h2>
+            <p style="color: var(--text-light); font-size: 18px;">Từ đại học, agency đến doanh nghiệp lớn</p>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">80+</div>
+                    <div class="stat-label">Loại câu hỏi nâng cao</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10M+</div>
+                    <div class="stat-label">Khảo sát mỗi tháng</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">Tiết kiệm chi phí</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tính Năng Nâng Cao Cho Nghiên Cứu Chuyên Nghiệp</h2>
+                <p>Mọi thứ bạn cần để thực hiện nghiên cứu thị trường chuẩn quốc tế</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h4>80+ Loại Câu Hỏi</h4>
+                    <p>NPS, Matrix, MaxDiff, Conjoint, và nhiều hơn nữa</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h4>Quản Lý Panel</h4>
+                    <p>Tuyển dụng và quản lý respondent tự động</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h4>White-Label</h4>
+                    <p>Custom branding cho khách hàng của bạn</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h4>Phân Tích Real-Time</h4>
+                    <p>Dashboard cập nhật tức thì, cross-tab analysis</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔀</div>
+                    <h4>Advanced Logic</h4>
+                    <p>Skip logic, branching, piping phức tạp</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h4>Multi-Channel</h4>
+                    <p>Email, SMS, QR code, web link</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h4>Bảo Mật Cao</h4>
+                    <p>ISO 27001, GDPR compliant</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🇻🇳</div>
+                    <h4>Hỗ Trợ Việt Nam</h4>
+                    <p>Đội ngũ tại chỗ, phản hồi same-day</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="comparison" id="comparison">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tại Sao Chọn QuestionPro?</h2>
+                <p>So sánh với các công cụ khác trên thị trường</p>
+            </div>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tính năng</th>
+                            <th>Google Forms</th>
+                            <th>SurveyMonkey</th>
+                            <th style="background: var(--purple);">QuestionPro</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Advanced Logic</td>
+                            <td><span class="cross-icon">✗</span></td>
+                            <td>Limited</td>
+                            <td><span class="check-icon">✓</span> Full</td>
+                        </tr>
+                        <tr>
+                            <td>Panel Management</td>
+                            <td><span class="cross-icon">✗</span></td>
+                            <td><span class="cross-icon">✗</span></td>
+                            <td><span class="check-icon">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td>White-Label</td>
+                            <td><span class="cross-icon">✗</span></td>
+                            <td>Paid Add-on</td>
+                            <td><span class="check-icon">✓</span> Included</td>
+                        </tr>
+                        <tr>
+                            <td>Vietnamese Support</td>
+                            <td><span class="cross-icon">✗</span></td>
+                            <td><span class="cross-icon">✗</span></td>
+                            <td><span class="check-icon">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td>Price</td>
+                            <td>Free</td>
+                            <td>$$$$</td>
+                            <td style="font-weight: 600; color: var(--purple);">$$</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="trial">
+        <div class="container">
+            <h2>Bắt Đầu Nghiên Cứu Chuyên Nghiệp Hôm Nay</h2>
+            <p>Dùng thử miễn phí 14 ngày • Không cần thẻ tín dụng • Hủy bất cứ lúc nào</p>
+            <div class="trial-form">
+                <form>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" placeholder="email@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Họ và tên *</label>
+                        <input type="text" id="name" placeholder="Nguyễn Văn A" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Tên công ty</label>
+                        <input type="text" id="company" placeholder="Tên công ty hoặc tổ chức">
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 8px;">Đăng Ký Dùng Thử
+                        Miễn Phí</button>
+                </form>
+                <div class="trust-badges">
+                    <span class="badge">🔒 ISO 27001</span>
+                    <span class="badge">✓ GDPR</span>
+                    <span class="badge">🇻🇳 Hỗ trợ Việt Nam</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuestionPro Vietnam. All rights reserved.</p>
+            <p style="margin-top: 8px; font-size: 14px;">Nền tảng nghiên cứu thị trường hàng đầu cho doanh nghiệp Việt
+                Nam</p>
+        </div>
+    </footer>
+</body>
+
+</html>
